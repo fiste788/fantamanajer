@@ -155,7 +155,8 @@ class MembersTable extends Table
      * Find by season id
      *
      * @param int $season_id Season id
-     * @return \Cake\ORM\Query\SelectQuery
+     *
+     * @psalm-return SelectQuery<EntityInterface>
      */
     public function findListBySeasonId(int $season_id): SelectQuery
     {
@@ -253,7 +254,7 @@ class MembersTable extends Table
      */
     public function findFree(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $championshipId = (int)$args['championship_id'];
+        $championshipId = (int) $args['championship_id'];
         $membersTeams = $this->getTableLocator()->get('MembersTeams');
         $ids = $membersTeams->find()
             ->select(['member_id'])

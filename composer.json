@@ -40,7 +40,7 @@
         "ergebnis/composer-normalize": "^2.48",
         "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5  || ^12.4 || ^13.0",
-        "vimeo/psalm": "^6.13"
+        "vimeo/psalm": "^7.24"
     },
     "suggest": {
         "dereuromark/cakephp-ide-helper": "After baking your code, this keeps your annotations in sync with the code evolving from there on for maximum IDE and PHPStan compatibility.",

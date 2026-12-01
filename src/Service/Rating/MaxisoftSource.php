@@ -19,11 +19,18 @@ class MaxisoftSource implements RatingSourceInterface
     public ?ConsoleIo $io = null;
     private const DOWNLOAD_URL = 'https://maxigames.maxisoft.it/downloads.php';
 
+    #[\Override]
     public function setIo(?ConsoleIo $io): void
     {
         $this->io = $io;
     }
 
+    #[\Override]
+    /**
+     * @return null|string
+     *
+     * @psalm-return non-falsy-string|null
+     */
     public function getRatings(Matchday $matchday, int $offsetGazzetta = 0, bool $forceDownload = false): ?string
     {
         $year = $matchday->season->year;
@@ -56,9 +63,12 @@ class MaxisoftSource implements RatingSourceInterface
      * Downloads the ratings file and returns the path to the un-decrypted file.
      *
      * @param int $matchday The matchday number.
-     * @return string|null The path to the downloaded .mxm file or null on error.
+     *
+     * @return null|string The path to the downloaded .mxm file or null on error.
+     *
+     * @psalm-return non-falsy-string|null
      */
-    public function downloadMxmFile(int $matchday, int $seasonYear): ?string
+    public function downloadMxmFile(int $matchday, int $seasonYear): string|null
     {
         $filesystem = new Filesystem();
         $tempPath = TMP . $seasonYear . DS;
@@ -179,9 +189,12 @@ class MaxisoftSource implements RatingSourceInterface
      *
      * @param \App\Model\Entity\Matchday $matchday The matchday.
      * @param string $path The path to the file to decrypt.
-     * @return string|null The decrypted content.
+     *
+     * @return null|string The decrypted content.
+     *
+     * @psalm-return non-empty-string|null
      */
-    private function decryptMXMFile(Matchday $matchday, string $path): ?string
+    private function decryptMXMFile(Matchday $matchday, string $path): string|null
     {
         $decryptKey = $matchday->season->key_gazzetta;
         if ($decryptKey === null) {

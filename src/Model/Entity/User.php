@@ -164,7 +164,7 @@ class User extends Entity implements AuthorizationIdentity, AuthenticationIdenti
     /**
      * Undocumented function
      *
-     * @return self
+     * @return static
      */
     #[Override]
     public function getOriginalData(): User
@@ -176,9 +176,8 @@ class User extends Entity implements AuthorizationIdentity, AuthenticationIdenti
      * Undocumented function
      *
      * @param \Authorization\AuthorizationServiceInterface $service Authorization service
-     * @return self
      */
-    public function setAuthorization(AuthorizationServiceInterface $service): User
+    public function setAuthorization(AuthorizationServiceInterface $service): static
     {
         $this->authorization = $service;
 
@@ -204,9 +203,9 @@ class User extends Entity implements AuthorizationIdentity, AuthenticationIdenti
     public function toCredentialUserEntity(): PublicKeyCredentialUserEntity
     {
         return new PublicKeyCredentialUserEntity(
-            (string)($this->email ?? ''),
-            (string)($this->uuid ?? ''),
-            (string)($this->name ?? '') . ' ' . (string)($this->surname ?? ''),
+            (string) ($this->email ?? ''),
+            (string) ($this->uuid ?? ''),
+            (string) ($this->name ?? '') . ' ' . (string) ($this->surname ?? ''),
         );
     }
 }

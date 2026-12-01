@@ -71,7 +71,10 @@ class DownloadRatingsService
      * @param string $path The file path.
      * @param non-empty-string $sep The column separator.
      * @param bool $header Indicates if the file has a header row.
-     * @return array<string[]>
+     *
+     * @return string[][]
+     *
+     * @psalm-return array<string, non-empty-list<string>>
      */
     public function returnArray(string $path, string $sep = ';', bool $header = false): array
     {

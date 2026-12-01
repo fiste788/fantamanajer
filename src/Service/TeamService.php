@@ -49,9 +49,9 @@ class TeamService
             /** @var array<string, string> $config */
             $config = Configure::read('GetStream.default');
             $client = new Client($config['appKey'], $config['appSecret']);
-            $championshipFeed = $client->feed('championship', (string)$team->championship_id);
-            $teamFeed = $client->feed('team', (string)$team->id);
-            $userFeed = $client->feed('user', (string)$team->user_id);
+            $championshipFeed = $client->feed('championship', (string) $team->championship_id);
+            $teamFeed = $client->feed('team', (string) $team->id);
+            $userFeed = $client->feed('user', (string) $team->user_id);
             $userFeed->follow($teamFeed->getSlug(), $teamFeed->getUserId());
             $championshipFeed->follow($teamFeed->getSlug(), $teamFeed->getUserId());
 

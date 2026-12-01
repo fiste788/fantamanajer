@@ -15,13 +15,16 @@ trait HasPhotoTrait
      * @param string $path Path
      * @param string $baseUrl Url
      * @param string|null $name Name
-     * @return array<string>|null
+     *
+     * @return null|string[]
+     *
      * @throws \Symfony\Component\Finder\Exception\DirectoryNotFoundException
      * @throws \Cake\Core\Exception\CakeException
      * @throws \LogicException
+     *
      * @psalm-return array<string, string>|null
      */
-    private function _getPhotosUrl(string $path, string $baseUrl, ?string $name = null, ?string $ext = 'jpg'): ?array
+    private function _getPhotosUrl(string $path, string $baseUrl, ?string $name = null, ?string $ext = 'jpg'): array|null
     {
         $array = [];
         $filesystem = new Filesystem();
@@ -51,12 +54,15 @@ trait HasPhotoTrait
     /**
      * Get size
      *
-     * @return array<int|string, int|string>|false
+     * @return (int|string)[]|false
+     *
      * @throws \Symfony\Component\Finder\Exception\DirectoryNotFoundException
      * @throws \Cake\Core\Exception\CakeException
      * @throws \LogicException
+     *
+     * @psalm-return array{0: int, 1: int, 2: int, 3: string, bits?: int, channels?: 3|4, mime: string}|false
      */
-    protected function _getSize(string $path, ?string $name = null, ?string $ext = 'jpg'): array|bool
+    protected function _getSize(string $path, ?string $name = null, ?string $ext = 'jpg'): array|false
     {
         $filesystem = new Filesystem();
         if ($filesystem->exists($path)) {

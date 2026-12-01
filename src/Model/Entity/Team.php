@@ -133,7 +133,7 @@ class Team extends Entity
     {
         $size = $this->_getSize(ROOT . DS . $this->photo_dir, $this->photo);
         if ($size != false) {
-            return (int)$size[0];
+            return (int) $size[0];
         }
 
         return null;
@@ -152,7 +152,7 @@ class Team extends Entity
     {
         $size = $this->_getSize(ROOT . DS . $this->photo_dir, $this->photo);
         if ($size != false) {
-            return (int)$size[1];
+            return (int) $size[1];
         }
 
         return null;

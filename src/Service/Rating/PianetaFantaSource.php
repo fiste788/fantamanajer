@@ -39,6 +39,7 @@ class PianetaFantaSource implements RatingSourceInterface
 
     public ?ConsoleIo $io = null;
 
+    #[\Override]
     public function setIo(?ConsoleIo $io): void
     {
         $this->io = $io;
@@ -118,6 +119,12 @@ class PianetaFantaSource implements RatingSourceInterface
         return $maxDate;
     }
 
+    #[\Override]
+    /**
+     * @return null|string
+     *
+     * @psalm-return non-falsy-string|null
+     */
     public function getRatings(Matchday $matchday, int $offsetGazzetta = 0, bool $forceDownload = false): ?string
     {
         $year = $matchday->season->year;
@@ -174,7 +181,7 @@ class PianetaFantaSource implements RatingSourceInterface
         $totalValuedCount = 0;
 
         foreach ($clubs as $club) {
-            $squadraClean = strtoupper(trim((string) $club->name));
+            $squadraClean = strtoupper(trim($club->name));
             $this->io?->verbose("Download e unione voti per squadra: {$squadraClean}");
 
             $response = $http->get(self::API_URL, [
@@ -303,7 +310,10 @@ class PianetaFantaSource implements RatingSourceInterface
      * @param int $ruoloId
      * @param array<string, int|float> $stats
      * @param int $quota
+     *
      * @return string
+     *
+     * @psalm-return non-falsy-string
      */
     private function buildCsvLine(int $code, string $nome, string $squadra, int $ruoloId, array $stats, int $quota): string
     {
@@ -337,7 +347,9 @@ class PianetaFantaSource implements RatingSourceInterface
     /**
      * Genera un set di statistiche vuoto (valued = 0).
      *
-     * @return array<string, int|float>
+     * @return (float|int)[]
+     *
+     * @psalm-return array{valued: 0, rating: float, points: float, present: 0, regular: 0, goals: 0, goals_against: 0, goals_victory: 0, goals_tie: 0, assist: 0, amm: 0, esp: 0, rigore_par: 0, rigore_sba: 0, autorete: 0}
      */
     private function createEmptyPlayerStats(): array
     {
@@ -380,7 +392,10 @@ class PianetaFantaSource implements RatingSourceInterface
      * Parsing e calcolo delle statistiche/fantavoto dall'API PianetaFanta.
      *
      * @param array<string, mixed> $g
-     * @return array<string, int|float>
+     *
+     * @return (float|int)[]
+     *
+     * @psalm-return array{valued: 0|1, rating: float, points: float, present: 0|1, regular: int, goals: int, goals_against: int, goals_victory: int, goals_tie: int, assist: int, amm: int, esp: int, rigore_par: int, rigore_sba: int, autorete: int}
      */
     private function parsePlayerStats(array $g): array
     {

@@ -171,7 +171,7 @@ class UpdateMemberService
      */
     private function memberNew(array $member, Season $season): Member
     {
-        $rawClubName = (string) ($member[3] ?? '');
+        $rawClubName = $member[3] ?? '';
         /** @var \App\Model\Table\ClubsTable $clubsTable */
         $clubsTable = $this->fetchTable('Clubs');
         $club = $clubsTable->findOrCreate(
@@ -180,7 +180,7 @@ class UpdateMemberService
             ['atomic' => false],
         );
 
-        $rawPlayerName = (string) ($member[2] ?? '');
+        $rawPlayerName = $member[2] ?? '';
         // Passiamo l'ID del club per aiutare la disambiguazione degli omonimi
         $player = $this->findOrCreatePlayer($rawPlayerName, $club->id);
 
@@ -229,9 +229,6 @@ class UpdateMemberService
             );
         }
 
-        $surname = '';
-        $name = '';
-        $initialStr = '';
 
         // Caso 1: "PESSINA M." / "PESSINA Ma." (Iniziale/nome con il punto alla fine)
         if (preg_match('/^(.*?)\s+([\p{L}]{1,3}\.)$/u', $rawName, $matches)) {
@@ -312,7 +309,6 @@ class UpdateMemberService
         }
 
         // 2. Se non esiste un giocatore idoneo, crea un nuovo Player
-        /** @var \App\Model\Entity\Player $player */
         $player = $playersTable->findOrCreate(
             [
                 'surname' => $surname,

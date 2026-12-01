@@ -162,7 +162,7 @@ class RatingService
                         'penalities_taken' => $stats[19],
                         'present' => $stats[23],
                         'regular' => $stats[24],
-                        'quotation' => (int)$stats[27],
+                        'quotation' => (int) $stats[27],
                         'member_id' => $member->id,
                         'matchday_id' => $matchday->id,
                     ], ['accessibleFields' => ['*' => true]]);

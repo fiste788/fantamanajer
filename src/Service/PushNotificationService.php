@@ -44,11 +44,11 @@ class PushNotificationService implements WebPushService
     public function __construct()
     {
         $clock = new ClockFactory();
-        $config = (array)Configure::read('WebPush.VAPID');
+        $config = (array) Configure::read('WebPush.VAPID');
         // With Web-Token
-        $jwsProvider = WebTokenProvider::create((string)$config['publicKey'], (string)$config['privateKey']);
+        $jwsProvider = WebTokenProvider::create((string) $config['publicKey'], (string) $config['privateKey']);
         $vapidExtension = VAPIDExtension::create(
-            (string)$config['subject'],
+            (string) $config['subject'],
             $jwsProvider,
             $clock
         );
@@ -62,7 +62,7 @@ class PushNotificationService implements WebPushService
             ->add(TopicExtension::create())
             ->add($vapidExtension)
             ->add($payloadExtension);
-        
+
         $client = HttpClient::create();
         $this->service = WebPush::create($client, $extensionManager);
     }
@@ -119,7 +119,7 @@ class PushNotificationService implements WebPushService
      */
     public function createDefaultMessage(string $title, ?string $body = null): Message
     {
-         /** @var array<string, string> $config  */
+        /** @var array<string, string> $config  */
         $config = Configure::read('WebPushMessage.default');
 
         $message = Message::create($title, $body);

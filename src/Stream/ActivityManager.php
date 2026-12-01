@@ -46,7 +46,10 @@ class ActivityManager
     /**
      * @param array<\StreamCake\EnrichedActivity> $enricheds Ids
      * @param array<string, mixed> $activities Activities
-     * @return array<array|mixed>
+     *
+     * @return (array|mixed)[]
+     *
+     * @psalm-return array{results: list<mixed>, ...<string, mixed>}
      */
     public function convertEnrichedToStreamActivity(array $enricheds, array $activities): array
     {

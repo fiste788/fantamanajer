@@ -91,9 +91,12 @@ class WebauthnAuthenticator extends AbstractAuthenticator
      * Undocumented function
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request Request
-     * @return string|null
+     *
+     * @return null|string
+     *
+     * @psalm-return non-empty-string|null
      */
-    public function getPublicKey(ServerRequestInterface $request): ?string
+    public function getPublicKey(ServerRequestInterface $request): string|null
     {
         /** @var \Cake\Http\ServerRequest $cakeRequest */
         $cakeRequest = $request;
@@ -108,9 +111,12 @@ class WebauthnAuthenticator extends AbstractAuthenticator
      * Undocumented function
      *
      * @param \Psr\Http\Message\ServerRequestInterface $request Request
-     * @return string|null
+     *
+     * @return null|string
+     *
+     * @psalm-return non-empty-string|null
      */
-    public function getUserHandle(ServerRequestInterface $request): ?string
+    public function getUserHandle(ServerRequestInterface $request): string|null
     {
         /** @var \Cake\Http\ServerRequest $cakeRequest */
         $cakeRequest = $request;

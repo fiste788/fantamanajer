@@ -37,9 +37,8 @@ class ArticlePolicy
      *
      * @param \App\Model\Entity\User $user User
      * @param \App\Model\Entity\Article $article Entity
-     * @return bool
      */
-    public function canView(IdentityInterface $user, Article $article): bool
+    public function canView(IdentityInterface $user, Article $article): true
     {
         //return $user->hasTeam($article->team_id);
         return true;

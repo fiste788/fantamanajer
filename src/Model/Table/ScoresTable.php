@@ -135,7 +135,7 @@ class ScoresTable extends Table
             ->where(['m.season_id' => $season->id])
             ->first();
 
-        return $res && $res['matchday_id'] ? (int)$res['matchday_id'] : null;
+        return $res && $res['matchday_id'] ? (int) $res['matchday_id'] : null;
     }
 
     /**
@@ -148,7 +148,7 @@ class ScoresTable extends Table
      */
     public function findScores(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $championshipId = (int)$args['championship_id'];
+        $championshipId = (int) $args['championship_id'];
 
         return $query->select(['id', 'points', 'team_id'])
             ->contain([
@@ -177,8 +177,8 @@ class ScoresTable extends Table
             'Teams',
             'Matchdays' => ['fields' => ['number']],
         ])->where([
-            'team_id' => $args['team_id'],
-        ]);
+                    'team_id' => $args['team_id'],
+                ]);
     }
 
     /**
@@ -191,7 +191,7 @@ class ScoresTable extends Table
      */
     public function findRanking(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $championshipId = (int)$args['championship_id'];
+        $championshipId = (int) $args['championship_id'];
         $sum = $query->func()->sum('points');
         $coalesce = $query->func()->coalesce([$sum, 0], ['float', 'float']);
         $query->select([

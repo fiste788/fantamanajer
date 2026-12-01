@@ -125,12 +125,16 @@ class DownloadMatchdayRatingCommand extends Command
      * @param string $url Url
      * @param int $matchday Matchday
      * @param \Cake\Console\ConsoleIo $io IO
-     * @return string|null
+     *
+     * @return null|string
+     *
      * @throws \InvalidArgumentException
      * @throws \RuntimeException
      * @throws \LogicException
+     *
+     * @psalm-return non-empty-lowercase-string|null
      */
-    private function downloadDropboxFile(string $url, int $matchday, ConsoleIo $io): ?string
+    private function downloadDropboxFile(string $url, int $matchday, ConsoleIo $io): string|null
     {
         $io->verbose('Downloading ' . $url);
         $response = $this->client->get($url);

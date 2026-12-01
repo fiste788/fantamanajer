@@ -25,6 +25,7 @@ class ScoresController extends AppController
      * Initialize method
      *
      */
+    #[\Override]
     public function initialize(): void
     {
         parent::initialize();

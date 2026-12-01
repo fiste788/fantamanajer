@@ -72,7 +72,7 @@ class Rating extends Entity
      */
     public function getBonusPointsGoals(?Member $member = null): float
     {
-        $minus = (float)0;
+        $minus = (float) 0;
         $member = $member ?? $this->member;
         for ($i = 0; $i < $this->goals; $i++) {
             switch ($member->role->abbreviation) {
@@ -102,7 +102,7 @@ class Rating extends Entity
      */
     public function getBonusCleanSheetPoints(?Member $member = null): float
     {
-        $minus = (float)0;
+        $minus = (float) 0;
         $member = $member ?? $this->member;
         if ($this->goals_against == 0 && $member->role->abbreviation == 'P' && $this->rating != 0 && $this->valued) {
             $minus += 1;

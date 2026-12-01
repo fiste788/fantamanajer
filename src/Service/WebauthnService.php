@@ -295,7 +295,6 @@ class WebauthnService
 
         // Load the data
         $body = $request->getBody()->__toString();
-        /** @var \Webauthn\PublicKeyCredential $publicKeyCredential */
         $publicKeyCredential = $this->serializer->deserialize(
             $body,
             PublicKeyCredential::class,

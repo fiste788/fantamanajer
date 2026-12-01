@@ -228,9 +228,9 @@ class LineupsTable extends Table
                 ],
             ],
         ])->where([
-            'team_id' => $args['team_id'],
-            'matchday_id' => $args['matchday_id'],
-        ]);
+                    'team_id' => $args['team_id'],
+                    'matchday_id' => $args['matchday_id'],
+                ]);
     }
 
     /**
@@ -294,7 +294,7 @@ class LineupsTable extends Table
      */
     public function findWithRatings(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $matchdayId = (int)$args['matchday_id'];
+        $matchdayId = (int) $args['matchday_id'];
 
         return $query->contain([
             'Teams.Championships',

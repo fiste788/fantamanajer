@@ -56,8 +56,12 @@ class GetMatchdayScheduleCommand extends Command
      *
      * @param \Cake\Console\Arguments $args The command arguments.
      * @param \Cake\Console\ConsoleIo $io The console io
-     * @return int|null The exit code or null for success
+     *
+     * @return int The exit code or null for success
+     *
      * @throws \Cake\Core\Exception\CakeException
+     *
+     * @psalm-return 0|1
      */
     #[Override]
     public function execute(Arguments $args, ConsoleIo $io): ?int
@@ -88,13 +92,13 @@ class GetMatchdayScheduleCommand extends Command
      * @param \App\Model\Entity\Season $season Season
      * @param \App\Model\Entity\Matchday $matchday Matchday
      * @param \Cake\Console\ConsoleIo $io Io
-     * @return \Cake\I18n\DateTime|false|null
+     *
      * @throws \Cake\Console\Exception\StopException
      * @throws \InvalidArgumentException
      * @throws \RuntimeException
      * @throws \LogicException
      */
-    public function exec(Season $season, Matchday $matchday, ConsoleIo $io): DateTime|false|null
+    public function exec(Season $season, Matchday $matchday, ConsoleIo $io): DateTime|false
     {
         $client = new Client([
             'host' => 'www.legaseriea.it',
@@ -113,7 +117,6 @@ class GetMatchdayScheduleCommand extends Command
         ]);
 
         $html = $responseHome->getStringBody();
-        $cleanHtml = stripslashes($html);
 
         // Supponiamo che $seasonName sia "2024/2025" o "2025/2026"
         $seasonName = $this->getSeasonName($season); // Questo potresti passarlo come parametro
@@ -197,6 +200,9 @@ class GetMatchdayScheduleCommand extends Command
         return $finalDate;
     }
 
+    /**
+     * @psalm-return non-empty-lowercase-string
+     */
     private function getSeasonName(Season $season): string
     {
         // Supponiamo che $season->name arrivi come "2025/26"

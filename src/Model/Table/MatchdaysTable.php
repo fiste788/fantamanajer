@@ -127,7 +127,7 @@ class MatchdaysTable extends Table
      */
     public function findCurrent(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $interval = array_key_exists('interval', $args) ? (int)$args['interval'] : 0;
+        $interval = array_key_exists('interval', $args) ? (int) $args['interval'] : 0;
         $now = new DateTime();
         $now->addMinutes($interval);
 
@@ -145,7 +145,7 @@ class MatchdaysTable extends Table
      */
     public function findPrevious(SelectQuery $query, mixed ...$args): SelectQuery
     {
-        $interval = array_key_exists('interval', $args) ? (int)$args['interval'] : 0;
+        $interval = array_key_exists('interval', $args) ? (int) $args['interval'] : 0;
         $now = new DateTime();
         $now->addMinutes($interval);
 
@@ -205,9 +205,9 @@ class MatchdaysTable extends Table
             ->leftJoinWith('Scores')
             ->orderByAsc('Matchdays.number')
             ->whereNull('Scores.id')->andWhere([
-                'Matchdays.number >' => 0,
-                'season_id' => $args['season'],
-            ])->limit(1);
+                    'Matchdays.number >' => 0,
+                    'season_id' => $args['season'],
+                ])->limit(1);
     }
 
     /**

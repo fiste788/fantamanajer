@@ -59,7 +59,6 @@ class PushSubscription extends Entity
      */
     public function toSubscription(): ?Subscription
     {
-        /** @var string $encodings */
         $encodings = $this->content_encoding ?? 'aesgcm';
         $subscriptionString = json_encode([
             'endpoint' => $this->endpoint,

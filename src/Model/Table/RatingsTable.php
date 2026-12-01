@@ -193,7 +193,7 @@ class RatingsTable extends Table
             ->where(['m.season_id' => $season->id])
             ->first();
 
-        return $res && $res['matchday_id'] ? (int)$res['matchday_id'] : null;
+        return $res && $res['matchday_id'] ? (int) $res['matchday_id'] : null;
     }
 
     /**
@@ -218,10 +218,10 @@ class RatingsTable extends Table
             'red_card',
             'quotation',
         ])->contain([
-            'Matchdays' => function (SelectQuery $q): SelectQuery {
-                return $q->select(['number'], true);
-            },
-        ])->orderBy(['Matchdays.number' => 'ASC'])
+                    'Matchdays' => function (SelectQuery $q): SelectQuery {
+                        return $q->select(['number'], true);
+                    },
+                ])->orderBy(['Matchdays.number' => 'ASC'])
             ->where(['member_id' => $args['member_id']]);
     }
 }

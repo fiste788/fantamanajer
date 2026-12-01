@@ -79,10 +79,14 @@ class WebauthnHandleIdentifier extends AbstractIdentifier
      * Find a user record using the username/identifier provided.
      *
      * @param string $identifier The username/identifier.
-     * @return \ArrayAccess|array<array-key, mixed>|null
+     *
+     * @return ArrayAccess|array|null
+     *
      * @throws \RuntimeException
+     *
+     * @psalm-return ArrayAccess<string, mixed>|array<string, mixed>|null
      */
-    protected function _findIdentity(string $identifier): ArrayAccess|array|null
+    protected function _findIdentity(string $identifier): array|ArrayAccess|null
     {
         /** @var array<string> $fields */
         $fields = (array) $this->getConfig('fields.' . PasswordIdentifier::CREDENTIAL_USERNAME);

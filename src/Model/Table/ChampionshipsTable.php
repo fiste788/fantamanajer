@@ -148,14 +148,19 @@ class ChampionshipsTable extends Table
 
         $query = $query->select(['id', 'league_id'])
             ->select(['Seasons.id', 'Seasons.name'])
-            ->contain(['Seasons', 'RollOfHonors' => function (SelectQuery $q) use ($teams): SelectQuery {
-                return $q->select(['championship_id', 'rank', 'points'])
-                    ->contain(['Teams' => function (SelectQuery $q) use ($teams): SelectQuery {
-                        return $q->select($teams)
-                            ->select(['Users.id', 'Users.name', 'Users.surname'])
-                            ->contain(['Users']);
-                    }])->orderBy(['rank' => 'ASC']);
-            }])
+            ->contain([
+                'Seasons',
+                'RollOfHonors' => function (SelectQuery $q) use ($teams): SelectQuery {
+                    return $q->select(['championship_id', 'rank', 'points'])
+                        ->contain([
+                            'Teams' => function (SelectQuery $q) use ($teams): SelectQuery {
+                                return $q->select($teams)
+                                    ->select(['Users.id', 'Users.name', 'Users.surname'])
+                                    ->contain(['Users']);
+                            }
+                        ])->orderBy(['rank' => 'ASC']);
+                }
+            ])
             ->where([
                 'Championships.league_id' => $args['league_id'],
             ])->orderBy(['Seasons.year' => 'DESC']);
